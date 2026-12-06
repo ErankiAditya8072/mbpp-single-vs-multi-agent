@@ -1,7 +1,5 @@
 # Single Agent vs. Agent Team for Code Generation on MBPP
 
-MSc project, RPTU Kaiserslautern-Landau (supervision: Prof. Kloft, Denys Senkin).
-
 ## Research question
 
 Does splitting code generation between a planning agent and a coding agent improve functional correctness over a single agent, when all agents are small open models running on modest hardware?
