@@ -44,23 +44,15 @@ Reading the failed runs showed that the coder generally implements the plan as w
 
 ## Replication with DeepSeek-Coder
 
-To see whether the A/B/C result depends on the model family, I repeated setups A, B and C with DeepSeek-Coder-1.3B-Instruct in every role. Tasks, seeds, prompts, decoding and tests were unchanged (`mbpp_deepseek.ipynb`).
+I repeated setups A, B and C with DeepSeek-Coder-1.3B-Instruct in every role, with everything else unchanged (`mbpp_deepseek.ipynb`).
 
-| Setup | Pass rate | Std across seeds |
-| --- | --- | --- |
-| A | 60.0% | 5.0 |
-| B | 63.3% | 2.89 |
-| C | 65.0% | 5.0 |
+| Setup | Pass rate | Comparison | Difference (pp) | 95% CI |
+| --- | --- | --- | --- | --- |
+| A | 60.0% | C - A | +5.0 | [-16.7, +26.7] |
+| B | 63.3% | C - B | +1.7 | [-5.0, +10.0] |
+| C | 65.0% | B - A | +3.3 | [-18.3, +26.7] |
 
-| Comparison | Difference (pp) | 95% CI |
-| --- | --- | --- |
-| C - A | +5.0 | [-16.7, +26.7] |
-| C - B | +1.7 | [-5.0, +10.0] |
-| B - A | +3.3 | [-18.3, +26.7] |
-
-With DeepSeek the planning setups score slightly higher than direct generation, the opposite direction to Qwen, but again every confidence interval includes zero. B and C used about three times as many tokens as A. Token counts should not be compared between the two families because the tokenizers differ. The same failure pattern appeared: on task 77 the planner suggested a wrong method (checking whether the digit sum is divisible by 11) and the coder implemented it.
-
-Across both families, adding a planner built from the same small model gave no significant improvement, while a stronger planner did. With 20 tasks these results are indicative rather than conclusive.
+The direction is reversed compared with Qwen, but again no difference is significant. Across both families, a planner built from the same small model gave no significant gain, while a stronger planner did. With 20 tasks, these results are indicative rather than conclusive.
 
 ## How to run
 
