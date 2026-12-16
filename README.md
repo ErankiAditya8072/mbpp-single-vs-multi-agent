@@ -54,6 +54,53 @@ I repeated setups A, B and C with DeepSeek-Coder-1.3B-Instruct in every role, wi
 
 The direction is reversed compared with Qwen, but again no difference is significant. Across both families, a planner built from the same small model gave no significant gain, while a stronger planner did. With 20 tasks, these results are indicative rather than conclusive.
 
+## Run logs
+
+All logs behind the results are in the `runs/` folder, one subfolder per run.
+
+| Folder | Content |
+| --- | --- |
+| `runs/main_v2` | Main Qwen run, setups A to D, 20 tasks, 3 seeds. Source of the Qwen tables above. |
+| `runs/main_deepseek` | DeepSeek run, setups A to C, same tasks and seeds. |
+| `runs/main` | First Qwen run with the first prompt version, kept because it shows the renamed-function failure. |
+| `runs/pilot`, `runs/pilot_v2`, `runs/pilot_deepseek` | Pilot runs on 5 tasks with 1 seed. |
+
+Each folder contains:
+
+- `results.jsonl` has one line per run: `run_id` (for example `C-77-seed1`), setup, task id, seed, whether it passed, the last line of the error, the extracted code, number of calls, total tokens, generation time and test time.
+- `calls.jsonl` has one line per model call: the full prompt messages, the model's reply, input and output tokens, generation time and the decoding settings.
+- `run_info*.json` records the GPU, library versions and settings of each session.
+- `summary.png` is the plot from the analysis cell (main runs only).
+
+### Open the main run files
+
+1. On GitHub, open `runs/main_v2/` and click `results.jsonl`. GitHub shows it as text, one run per line. Use the search box at the top of the file to find a run, for example `C-77-seed1`.
+2. To see why that run passed or failed, open `calls.jsonl` in the same folder and search for the same `run_id`. The `role` field says whether the line is the planner or the coder, and `output` is what the model wrote.
+
+### Open them in Jupyter
+
+1. Download or clone the repository, so that the `runs` folder sits next to the notebooks.
+2. Install the packages once with `pip install notebook pandas`, then start Jupyter in the repository folder with `jupyter notebook`.
+3. Click New > Python 3 and run this in a cell. The last line prints the Qwen pass rates (A 75.0, B 73.3, C 71.7, D 85.0):
+
+```python
+import pandas as pd
+pd.set_option("display.max_colwidth", 200)
+results = pd.read_json("runs/main_v2/results.jsonl", lines=True)
+calls = pd.read_json("runs/main_v2/calls.jsonl", lines=True)
+results.groupby("setup")["passed"].mean() * 100
+```
+
+4. To read one run, for example the plan and code of `C-77-seed1`:
+
+```python
+for _, c in calls[calls["run_id"] == "C-77-seed1"].iterrows():
+    print("---", c["role"], "---")
+    print(c["output"])
+```
+
+To regenerate all tables and the plot, open `mbpp_agents.ipynb` in Colab, run the configuration, task loading and analysis cells (they only need pandas, not the model), and set `RUNS_DIR` to the folder that contains `main_v2`. The same works for `mbpp_deepseek.ipynb` with `main_deepseek`.
+
 ## How to run
 
 1. Open `mbpp_agents.ipynb` (Qwen, setups A to D) or `mbpp_deepseek.ipynb` (DeepSeek, setups A to C) in Google Colab.
