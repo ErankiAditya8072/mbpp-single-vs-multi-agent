@@ -58,11 +58,11 @@ The direction is reversed compared with Qwen, but again no difference is signifi
 
 All logs behind the results are in the `runs/` folder, one subfolder per main run.
 
-| Folder | Content |
-| --- | --- |
-| `runs/main_v2` | Main Qwen run, setups A to D, 20 tasks, 3 seeds. Source of the Qwen tables above. |
-| `runs/main_deepseek` | DeepSeek run, setups A to C, same tasks and seeds. |
-| `runs/main` | First Qwen run with the first prompt version, kept because it shows the renamed-function failure. |
+| Folder | Folder name in the notebooks (Drive) | Content |
+| --- | --- | --- |
+| `runs/qwen_v2_main` | `main_v2` | Main Qwen run with the final prompts (v2), setups A to D, 20 tasks, 3 seeds. Source of the Qwen tables and plot above. |
+| `runs/deepseek_v2_main` | `main_deepseek` | DeepSeek run with the same prompts, setups A to C, same tasks and seeds. |
+| `runs/qwen_v1_first_run` | `main` | First Qwen run with the first prompt version (v1), kept because it shows the renamed-function failure. Not used for the results. |
 
 Each folder contains:
 
@@ -73,7 +73,7 @@ Each folder contains:
 
 ### Open the main run files
 
-1. On GitHub, open `runs/main_v2/` and click `results.jsonl`. GitHub shows it as text, one run per line. Use the search box at the top of the file to find a run, for example `C-77-seed1`.
+1. On GitHub, open `runs/qwen_v2_main/` and click `results.jsonl`. GitHub shows it as text, one run per line. Use the search box at the top of the file to find a run, for example `C-77-seed1`.
 2. To see why that run passed or failed, open `calls.jsonl` in the same folder and search for the same `run_id`. The `role` field says whether the line is the planner or the coder, and `output` is what the model wrote.
 
 ### Open them in Jupyter
@@ -85,8 +85,8 @@ Each folder contains:
 ```python
 import pandas as pd
 pd.set_option("display.max_colwidth", 200)
-results = pd.read_json("runs/main_v2/results.jsonl", lines=True)
-calls = pd.read_json("runs/main_v2/calls.jsonl", lines=True)
+results = pd.read_json("runs/qwen_v2_main/results.jsonl", lines=True)
+calls = pd.read_json("runs/qwen_v2_main/calls.jsonl", lines=True)
 results.groupby("setup")["passed"].mean() * 100
 ```
 
@@ -98,7 +98,7 @@ for _, c in calls[calls["run_id"] == "C-77-seed1"].iterrows():
     print(c["output"])
 ```
 
-To regenerate all tables and the plot, open `mbpp_agents.ipynb` in Colab, run the configuration, task loading and analysis cells (they only need pandas, not the model), and set `RUNS_DIR` to the folder that contains `main_v2`. The same works for `mbpp_deepseek.ipynb` with `main_deepseek`.
+To regenerate the tables and the plot, open `mbpp_agents.ipynb` in Colab and run the configuration, task loading and analysis cells (they only need pandas, not the model). The analysis cell reads `RUNS_DIR/main_v2`, so put the logs in a folder and rename `qwen_v2_main` to `main_v2` there, or change the folder name in the analysis cell. For `mbpp_deepseek.ipynb` the folder is `main_deepseek` (`deepseek_v2_main` here).
 
 ## How to run
 
