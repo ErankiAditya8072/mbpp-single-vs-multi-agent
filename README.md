@@ -56,21 +56,20 @@ The direction is reversed compared with Qwen, but again no difference is signifi
 
 ## Run logs
 
-All logs behind the results are in the `runs/` folder, one subfolder per run.
+All logs behind the results are in the `runs/` folder, one subfolder per main run.
 
 | Folder | Content |
 | --- | --- |
 | `runs/main_v2` | Main Qwen run, setups A to D, 20 tasks, 3 seeds. Source of the Qwen tables above. |
 | `runs/main_deepseek` | DeepSeek run, setups A to C, same tasks and seeds. |
 | `runs/main` | First Qwen run with the first prompt version, kept because it shows the renamed-function failure. |
-| `runs/pilot`, `runs/pilot_v2`, `runs/pilot_deepseek` | Pilot runs on 5 tasks with 1 seed. |
 
 Each folder contains:
 
 - `results.jsonl` has one line per run: `run_id` (for example `C-77-seed1`), setup, task id, seed, whether it passed, the last line of the error, the extracted code, number of calls, total tokens, generation time and test time.
 - `calls.jsonl` has one line per model call: the full prompt messages, the model's reply, input and output tokens, generation time and the decoding settings.
 - `run_info*.json` records the GPU, library versions and settings of each session.
-- `summary.png` is the plot from the analysis cell (main runs only).
+- `summary.png` is the plot from the analysis cell.
 
 ### Open the main run files
 
